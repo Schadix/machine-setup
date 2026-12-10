@@ -60,13 +60,20 @@ pkg_install() {
   esac
 }
 
-# cask_install <cask>...  (macOS only)
+# cask_install <cask>...  (macOS only; skips casks Homebrew already has)
 cask_install() {
   if [ "$LINKS_ONLY" = 1 ]; then
     return 0
   fi
   have brew || die "Homebrew not found. Install it from https://brew.sh and re-run."
-  run brew install --cask "$@"
+  local c
+  for c in "$@"; do
+    if brew list --cask "$c" >/dev/null 2>&1; then
+      echo "ok: cask $c already installed"
+    else
+      run brew install --cask "$c" || warn "could not install cask $c (already installed outside Homebrew?); continuing"
+    fi
+  done
 }
 
 # link_file <source-in-repo> <destination>

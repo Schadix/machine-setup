@@ -28,7 +28,7 @@ Re-running is safe. Existing files are moved to `<file>.bak.<timestamp>`, never 
 | `git` | macOS, Linux | Installs git + git-lfs and includes `modules/git/gitconfig` from `~/.gitconfig`. Identity is **not** set; it prints a hint. |
 | `tmux` | macOS, Linux | Installs tmux, links `~/.config/tmux/tmux.conf` (mouse, vi keys, truecolor, splits keep cwd, `prefix r` reloads). tmux >= 3.1. |
 | `claude` | macOS, Linux | Links `~/.claude/settings.json` (status line via `bun x ccusage`). Installs bun on macOS. |
-| `kitty` | macOS, Linux | Installs kitty and Fira Code, links config, theme and a per-OS scrollback pager. |
+| `kitty` | macOS, Linux | Installs kitty, Fira Code and neovim (scrollback pager), links config and theme. |
 | `karabiner` | macOS | Installs Karabiner-Elements, links `karabiner.json` (caps lock = escape, option+a/o/u = umlauts). |
 | `copyq` | Linux | Installs CopyQ, adds an autostart entry, imports `modules/copyq/copyq-commands.ini` if present. |
 
