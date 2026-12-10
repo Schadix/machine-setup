@@ -1,0 +1,10 @@
+# Machine-local settings and secrets. Copied to ~/.config/machine-setup/local.zsh (mode 600)
+# by the shell module. That copy is NOT tracked by git. Never commit real values.
+
+# Claude Code via a custom provider (example, fill in on the machine that needs it):
+# export CLAUDE_CODE_USE_FOUNDRY=1
+# export ANTHROPIC_FOUNDRY_RESOURCE=<resource-name>
+# export ANTHROPIC_FOUNDRY_API_KEY=<key>
+
+# Other keys:
+# export OPENAI_API_KEY=<key>

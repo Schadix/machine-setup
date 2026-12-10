@@ -1,0 +1,9 @@
+local.zsh
+*.local
+.env
+.env.*
+*.bak.*
+.claude.json*
+history.jsonl
+*_history
+modules/copyq/copyq-commands.ini.private

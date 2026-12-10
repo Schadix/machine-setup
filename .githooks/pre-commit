@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Blocks commits that add likely secrets. Enable with: git config core.hooksPath .githooks
+set -euo pipefail
+
+patterns='(api[_-]?key|secret|token|passw(or)?d|bearer)[A-Za-z_]*["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_/+=.-]{12,}|sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+
+hits="$(git diff --cached -U0 --diff-filter=AM | grep -E '^\+[^+]' | grep -iE "$patterns" || true)"
+if [ -n "$hits" ]; then
+  echo "pre-commit: possible secret in staged changes:" >&2
+  # Show the variable name only, never the value.
+  echo "$hits" | sed -E 's/[=:].*$/=<redacted>/' | cut -c1-80 >&2
+  echo "Move it to ~/.config/machine-setup/local.zsh, or bypass with --no-verify if it is a false positive." >&2
+  exit 1
+fi
+
+if git diff --cached --name-only | grep -E '(^|/)(\.env|local\.zsh|\.claude\.json|history\.jsonl|.*_history)$' >/dev/null; then
+  echo "pre-commit: refusing to commit a local/secret file" >&2
+  exit 1
+fi
